@@ -1,5 +1,6 @@
 import { useId, type ReactNode } from "react";
 import { brand } from "@/config/brand";
+import { nameScale } from "@/lib/format";
 import type { VesselKind } from "@/types/product";
 
 type Props = {
@@ -26,7 +27,7 @@ export function Vessel({ kind, caption, tint, className }: Props) {
         x={x + w / 2}
         y={y + h * 0.62}
         textAnchor="middle"
-        fontSize={size}
+        fontSize={size * nameScale(6)}
         fill="var(--art-label-ink)"
         style={{ fontFamily: "var(--font-display-face)" }}
       >
