@@ -7,7 +7,10 @@ export type Palette = {
   surface: string;
   ink: string;
   muted: string;
+  /** Filled buttons and selected chips. */
   accent: string;
+  /** The same hue, tuned to be readable as small text on the ground colour. */
+  accentText: string;
   onAccent: string;
   gold: string;
   line: string;
@@ -39,6 +42,7 @@ export const brand = {
       ink: "#2C1810",
       muted: "#664A3A",
       accent: "#A3182F",
+      accentText: "#A3182F",
       onAccent: "#FFF5E6",
       gold: "#B5832E",
       line: "#CDB594",
@@ -49,8 +53,9 @@ export const brand = {
       surface: "#301C13",
       ink: "#F5E8D3",
       muted: "#C9B099",
-      accent: "#EE7182",
-      onAccent: "#1C0F0A",
+      accent: "#B91F3A",
+      accentText: "#F2858F",
+      onAccent: "#FFF5E6",
       gold: "#DDAE57",
       line: "#523628",
       glow: "#E9D9BC",
@@ -82,7 +87,7 @@ export const brand = {
   },
 
   copy: {
-    nav: { products: "Products", routine: "Routine" },
+    nav: { products: "Products", routine: "Routine", toNight: "Switch to night", toDay: "Switch to day" },
     hero: {
       headline: ["Skin that", "keeps", "the light"],
       cta: "Build your routine",
@@ -91,6 +96,7 @@ export const brand = {
     products: {
       title: "Six things, and you won’t need all of them",
       hint: "Touch a product to see how it spreads.",
+      add: "Add to order",
     },
     routine: {
       title: "Tell us your skin. We’ll set the order.",
@@ -105,6 +111,10 @@ export const brand = {
     },
     cart: {
       cta: "Send order on WhatsApp",
+      title: "Your order",
+      view: "View order",
+      hide: "Hide order",
+      reset: "Start over",
       greeting: "Hello {brand}, I’d like to place an order:",
     },
   },

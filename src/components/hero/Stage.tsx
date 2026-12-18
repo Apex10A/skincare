@@ -28,6 +28,7 @@ export function Stage({ product }: { product: ShopProduct }) {
   const heroY = useTransform(scroll, [0, 0.5], [0, -70]);
   const heroVisibility = useTransform(scroll, (s) => (s > 0.5 ? "hidden" : "visible"));
   const shift = useTransform(scroll, [0.15, 0.85], [0, 1]);
+  const progress = { "--p": shift } as MotionStyle;
   const bottleX = useTransform(x, (v) => v * 12);
   const bottleTurn = useTransform(x, (v) => v * 2.5);
 
@@ -39,17 +40,17 @@ export function Stage({ product }: { product: ShopProduct }) {
       style={{ "--travel": TRAVEL } as CSSProperties}
     >
       <div className="stage-pin">
-        <m.div className="stage-move absolute inset-0" style={{ "--p": shift } as MotionStyle}>
-          <div className="glow" />
-          <IngredientField x={x} y={y} />
-          <div className="bottle">
+        <div className="stage-move absolute inset-0">
+          <m.div className="glow" style={progress} />
+          <IngredientField x={x} y={y} progress={progress} />
+          <m.div className="bottle" style={progress}>
             <m.div className="h-full" style={{ x: bottleX, rotate: bottleTurn }}>
               <div className="bottle-enter h-full">
                 <ProductImage product={product} sizes="(min-width: 768px) 40vw, 60vw" priority className="bottle-float h-full" />
               </div>
             </m.div>
-          </div>
-        </m.div>
+          </m.div>
+        </div>
         <m.div
           className="hero-copy absolute inset-0"
           style={{ opacity: heroOpacity, y: heroY, visibility: heroVisibility }}

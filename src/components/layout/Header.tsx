@@ -1,4 +1,5 @@
 import { brand } from "@/config/brand";
+import { DayNightToggle } from "./DayNightToggle";
 
 export function Header() {
   const { nav } = brand.copy;
@@ -9,9 +10,10 @@ export function Header() {
           {brand.name}
         </a>
         <nav className="flex gap-4 text-[0.95rem] font-medium md:gap-8">
-          <a className="py-3 hover:text-accent" href="#products">{nav.products}</a>
-          <a className="py-3 hover:text-accent" href="#routine">{nav.routine}</a>
+          <a className="py-3 hover:text-accent-text" href="#products">{nav.products}</a>
+          <a className="py-3 hover:text-accent-text" href="#routine">{nav.routine}</a>
         </nav>
+        <DayNightToggle />
       </div>
     </header>
   );

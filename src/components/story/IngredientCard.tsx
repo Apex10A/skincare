@@ -20,9 +20,11 @@ export function IngredientCard({ item, index, count, scroll }: Props) {
 
   return (
     <m.li className="story-card" style={{ "--t": t, "--o": o } as MotionStyle}>
-      <Ingredient art={item.art} className="story-art w-32 shrink-0 md:w-64" />
+      <m.div className="story-art w-32 shrink-0 md:w-64" style={{ "--t": t } as MotionStyle}>
+        <Ingredient art={item.art} className="block w-full" />
+      </m.div>
       <div>
-        <p className="font-semibold text-accent">{item.role}</p>
+        <p className="font-semibold text-accent-text">{item.role}</p>
         <h3 className="text-[clamp(2.75rem,13vw,6.5rem)] leading-[0.95] md:text-[clamp(4rem,7vw,7rem)]">
           {item.name}
         </h3>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useTransform, type MotionValue } from "motion/react";
+import { useTransform, type MotionStyle, type MotionValue } from "motion/react";
 import * as m from "motion/react-m";
 import type { CSSProperties } from "react";
 import { Ingredient, type IngredientArt } from "@/components/art/Ingredients";
@@ -13,9 +13,9 @@ const layers: { depth: number; className: string; pieces: Piece[] }[] = [
     depth: 10,
     className: "opacity-45",
     pieces: [
-      { art: "shea", pos: "left-[6%] top-[47%] md:left-[40%] md:top-[14%]", size: "w-9 md:w-14", turn: 30, secs: 19 },
-      { art: "petal", pos: "right-[40%] top-[12%] md:right-[12%] md:top-[12%]", size: "w-9 md:w-14", turn: -50, secs: 23 },
-      { art: "turmeric", pos: "left-[34%] top-[60%] md:left-[47%] md:top-[70%]", size: "w-10 md:w-16", turn: 12, secs: 21 },
+      { art: "shea", pos: "left-[14%] top-[51%] md:left-[40%] md:top-[14%]", size: "w-9 md:w-14", turn: 30, secs: 19 },
+      { art: "petal", pos: "left-[8%] top-[66%] md:left-auto md:right-[12%] md:top-[12%]", size: "w-9 md:w-14", turn: -50, secs: 23 },
+      { art: "turmeric", pos: "left-[30%] top-[58%] md:left-[47%] md:top-[70%]", size: "w-10 md:w-16", turn: 12, secs: 21 },
     ],
   },
   {
@@ -23,7 +23,7 @@ const layers: { depth: number; className: string; pieces: Piece[] }[] = [
     className: "",
     pieces: [
       { art: "turmeric", pos: "right-[5%] top-[14%] md:right-[7%] md:top-[26%]", size: "w-16 md:w-28", turn: -14, secs: 17 },
-      { art: "petal", pos: "left-[42%] top-[51%] md:left-[50%] md:top-[40%]", size: "w-14 md:w-24", turn: 38, secs: 15 },
+      { art: "petal", pos: "left-[36%] top-[47%] md:left-[50%] md:top-[40%]", size: "w-14 md:w-24", turn: 38, secs: 15 },
       { art: "shea", pos: "right-[4%] bottom-[16%] md:right-[12%] md:bottom-[16%]", size: "w-16 md:w-28", turn: 20, secs: 18 },
     ],
   },
@@ -37,13 +37,15 @@ const layers: { depth: number; className: string; pieces: Piece[] }[] = [
   },
 ];
 
-export function IngredientField({ x, y }: { x: MotionValue<number>; y: MotionValue<number> }) {
+type Props = { x: MotionValue<number>; y: MotionValue<number>; progress: MotionStyle };
+
+export function IngredientField({ x, y, progress }: Props) {
   return (
-    <div className="field absolute inset-0" aria-hidden="true">
+    <m.div className="field absolute inset-0" style={progress} aria-hidden="true">
       {layers.map((layer) => (
         <Layer key={layer.depth} layer={layer} x={x} y={y} />
       ))}
-    </div>
+    </m.div>
   );
 }
 

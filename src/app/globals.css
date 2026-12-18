@@ -6,6 +6,7 @@
   --color-ink: var(--c-ink);
   --color-muted: var(--c-muted);
   --color-accent: var(--c-accent);
+  --color-accent-text: var(--c-accent-text);
   --color-on-accent: var(--c-on-accent);
   --color-gold: var(--c-gold);
   --color-line: var(--c-line);
@@ -17,7 +18,8 @@
 
 @layer base {
   html {
-    scroll-padding-top: 5rem;
+    /* Keeps focused items clear of the header and the cart bar. */
+    scroll-padding: 5rem 0 7rem;
     -webkit-tap-highlight-color: transparent;
   }
   body {
@@ -42,7 +44,7 @@
     cursor: pointer;
   }
   :focus-visible {
-    outline: 3px solid var(--c-accent);
+    outline: 3px solid var(--c-accent-text);
     outline-offset: 3px;
   }
   ::selection {
@@ -58,7 +60,24 @@
 }
 
 /* ---------- Stage: hero + scroll story ----------
-   Motion writes --p (0 hero, 1 story), --t and --o. Layout per screen size lives here. */
+   Motion writes --p (0 hero, 1 story), --t and --o. Layout per screen size lives here.
+   They change every frame, so they must not inherit: otherwise the browser restyles
+   every SVG inside. Set them directly on each element that reads them. */
+@property --p {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+@property --t {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 1;
+}
+@property --o {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
 .stage {
   height: calc((var(--travel) + 1) * 100svh);
 }
@@ -70,13 +89,13 @@
   isolation: isolate;
 }
 .bottle {
-  --dx: -33vw;
-  --dy: -19svh;
-  --shrink: 0.36;
+  --dx: -24vw;
+  --dy: -23svh;
+  --shrink: 0.16;
   position: absolute;
-  right: 3vw;
-  bottom: 9svh;
-  height: min(54svh, 118vw);
+  right: 4vw;
+  bottom: 5svh;
+  height: min(50svh, 112vw);
   aspect-ratio: 240 / 420;
   transform: translate3d(calc(var(--p, 0) * var(--dx)), calc(var(--p, 0) * var(--dy)), 0)
     scale(calc(1 - var(--p, 0) * var(--shrink)));
@@ -91,10 +110,15 @@
   border-radius: 50%;
   background: radial-gradient(circle, var(--c-glow) 0 34%, transparent 69%);
   opacity: 0.75;
-  transform: translate3d(calc(var(--p, 0) * -18vw), calc(var(--p, 0) * -24svh), 0);
+  transform: translate3d(calc(var(--p, 0) * -18vw), calc(var(--p, 0) * -27svh), 0);
 }
 [data-theme="night"] .glow {
   opacity: 0.2;
+}
+.glow,
+.field,
+.story-art {
+  will-change: transform;
 }
 .field {
   opacity: calc(1 - var(--p, 0));
@@ -259,5 +283,92 @@
   }
   .drift {
     transform: rotate(var(--turn));
+  }
+}
+
+/* ---------- Texture swatch ---------- */
+.swatch-smear {
+  clip-path: polygon(0 0, 0 0, -30% 100%, -30% 100%);
+  transition: clip-path 0.75s var(--ease-out-soft);
+}
+.swatch-product {
+  transition: transform 0.75s var(--ease-out-soft);
+}
+.swatch-note {
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+/* :hover sticks after a tap on touch screens, so it only counts where hovering is real. */
+@custom-variant shown {
+  &:is([aria-pressed="true"], :focus-visible) {
+    @slot;
+  }
+  @media (hover: hover) {
+    &:hover {
+      @slot;
+    }
+  }
+}
+.swatch {
+  @variant shown {
+    .swatch-smear {
+      clip-path: polygon(0 0, 130% 0, 100% 100%, -30% 100%);
+    }
+    .swatch-product {
+      transform: translate3d(19%, 3%, 0) rotate(7deg) scale(0.84);
+    }
+    .swatch-note {
+      opacity: 1;
+      transition-delay: 0.3s;
+    }
+  }
+}
+
+/* ---------- Sun to moon ---------- */
+.sky-disc,
+.sky-rays {
+  transform-origin: 16px 16px;
+  transition: transform 0.7s var(--ease-out-soft), opacity 0.3s;
+}
+.sky-shadow {
+  transform: translate(16px, -16px);
+  transition: transform 0.7s var(--ease-out-soft);
+}
+.sky[data-night="true"] {
+  .sky-disc {
+    transform: scale(1.5) rotate(-12deg);
+  }
+  .sky-rays {
+    transform: scale(0.3) rotate(90deg);
+    opacity: 0;
+  }
+  .sky-shadow {
+    transform: none;
+  }
+}
+[data-spread]::view-transition-old(root),
+[data-spread]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .swatch-smear {
+    clip-path: none !important;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .swatch {
+    @variant shown {
+      .swatch-smear {
+        opacity: 1;
+      }
+    }
+  }
+  .swatch-product,
+  .sky-disc,
+  .sky-rays,
+  .sky-shadow {
+    transition: none;
   }
 }
