@@ -1,0 +1,20 @@
+[
+  {
+    "art": "hibiscus",
+    "name": "Hibiscus",
+    "role": "Softens",
+    "body": "Known as zobo when you drink it. On skin, the petals give a gentle, slippery gel that cleans without stripping."
+  },
+  {
+    "art": "shea",
+    "name": "Shea",
+    "role": "Cushions",
+    "body": "Pressed from the nut into a butter that turns to oil at body heat, so it spreads thin and stays put."
+  },
+  {
+    "art": "turmeric",
+    "name": "Turmeric",
+    "role": "Warms",
+    "body": "A root with a long history in skin rituals. Here it gives the serum its colour and its sunlit finish."
+  }
+]
