@@ -1,0 +1,18 @@
+import { brand } from "@/config/brand";
+
+export function Header() {
+  const { nav } = brand.copy;
+  return (
+    <header className="pointer-events-none fixed inset-x-0 top-0 z-30 bg-linear-to-b from-ground via-ground/80 to-transparent pb-5">
+      <div className="pointer-events-auto mx-auto flex h-16 max-w-[90rem] items-center gap-4 px-5 md:gap-8 md:px-12">
+        <a href="#top" className="mr-auto font-display text-2xl tracking-tight">
+          {brand.name}
+        </a>
+        <nav className="flex gap-4 text-[0.95rem] font-medium md:gap-8">
+          <a className="py-3 hover:text-accent" href="#products">{nav.products}</a>
+          <a className="py-3 hover:text-accent" href="#routine">{nav.routine}</a>
+        </nav>
+      </div>
+    </header>
+  );
+}
