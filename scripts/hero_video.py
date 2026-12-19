@@ -35,6 +35,9 @@ def main() -> int:
     ap.add_argument("--bottom", type=int)
     ap.add_argument("--day", default="#FFFFFF")
     ap.add_argument("--night", default="#0D0B0A")
+    ap.add_argument("--face", type=int, nargs=4, metavar=("X", "Y", "RX", "RY"), default=(385, 560, 205, 300),
+                    help="oval over the eyes, nose and mouth, whose highlights are left alone")
+    ap.add_argument("--only", choices=("day", "night"), help="render just one palette")
     ap.add_argument("--crf", type=int, default=20, help="lower is sharper and heavier")
     ap.add_argument("--ffmpeg", default="ffmpeg")
     ap.add_argument("--out", type=Path, default=ROOT / "public" / "video")
@@ -46,7 +49,8 @@ def main() -> int:
     frames = read(args)
     people = [lift(f) for f in frames]
     for name, colour in (("day", args.day), ("night", args.night)):
-        encode(name, colour, people, args)
+        if args.only in (None, name):
+            encode(name, colour, people, args)
     return 0
 
 
@@ -65,7 +69,7 @@ def read(args):
 
 
 def lift(frame):
-    """The person's own colour with the wall taken out, and how solid each pixel is (0 to 1)."""
+    """The person's own colour, how solid each pixel is (0 to 1), and how close it is to the wall (0 to 1)."""
     rgb = frame.astype(np.float32)
     h, w = rgb.shape[:2]
     # The wall is light and neutral, and reaches the edge of the frame.
@@ -98,7 +102,32 @@ def lift(frame):
     deep = cv2.erode(body, disc(17))
     edge = 1 - cv2.GaussianBlur(cv2.erode(body, disc(11)).astype(np.float32), (0, 0), 2)
     carried = np.minimum(spread(rgb, deep, 5, 30, scale=2), rgb + 12)
-    return rgb * (1 - edge[..., None]) + carried * edge[..., None], alpha
+    reach = cv2.distanceTransform(1 - wall.astype(np.uint8), cv2.DIST_L2, 5)
+    beside = np.clip((34 - reach) / 16, 0, 1)
+    return rgb * (1 - edge[..., None]) + carried * edge[..., None], alpha, beside
+
+
+def take_out_light(rgb, beside, face):
+    """For dark grounds: remove pale wall light from the outline, and from slivers of wall caught behind the hands.
+
+    Skin is warm and hair is dark, so whatever is both grey and light there came from the wall.
+    """
+    h, w = beside.shape
+    y, x = np.arange(h)[:, None], np.arange(w)[None, :]
+    cx, cy, rx, ry = face
+    away = np.clip((np.hypot((x - cx) / rx, (y - cy) / ry) - 1) / 0.08, 0, 1)
+    below = np.clip((y - cy + 20) / 40, 0, 1) * away
+    # Face cream is pale too, but comes in blobs rather than slivers.
+    pale = ((rgb.min(axis=2) > 120) & (beside < 0.5)).astype(np.uint8)
+    blob = cv2.morphologyEx(pale, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (13, 13)))
+    cream = cv2.GaussianBlur(cv2.dilate(blob, np.ones((25, 25), np.uint8)).astype(np.float32), (0, 0), 3)
+    where = np.maximum(beside, below) * (1 - cream)
+
+    red, blue = rgb[..., 0], rgb[..., 2]
+    grey = np.clip((40 - (red - blue)) / 16, 0, 1)
+    share = np.clip((blue - 0.45 * red - 6) / (196 - 0.45 * 204), 0, 1.3) * grey * where
+    share = cv2.GaussianBlur(share.astype(np.float32), (0, 0), 0.8)
+    return np.clip(rgb - share[..., None] * np.array([204, 200, 196], np.float32), 0, 255)
 
 
 def spread(rgb, known, near, far, scale=8):
@@ -138,7 +167,13 @@ def encode(name, colour, people, args):
     side = 0.015 + 0.2 * ease((y - 0.84) / 0.15)
     fade = ease((0.99 - y) / 0.18) * ease(x / side) * ease((1 - x) / side)
 
-    shots = [rgb * (a * fade)[..., None] + ground * (1 - (a * fade)[..., None]) for rgb, a in people]
+    dark = ground.mean() < 128
+    shots = []
+    for rgb, alpha, beside in people:
+        # A pale hairline shows on dark grounds, so the outline is drawn in by a couple of pixels there.
+        tight = cv2.GaussianBlur(cv2.erode(alpha, np.ones((5, 5), np.uint8)), (0, 0), 0.9) if dark else alpha
+        a = (tight * fade)[..., None]
+        shots.append((take_out_light(rgb, beside, args.face) if dark else rgb) * a + ground * (1 - a))
     lead, loop = shots[: args.blend], shots[args.blend :]
     for i, early in enumerate(lead):
         t = (i + 1) / (args.blend + 1)

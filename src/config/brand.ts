@@ -1,8 +1,9 @@
 import type { Concern } from "@/types/product";
+import { logo } from "./logo";
 
 /**
  * Everything client-specific lives here. To re-skin the site, edit this file,
- * `fonts.ts` beside it, and the two files in `src/data`.
+ * `fonts.ts` and `logo.ts` beside it, and the two files in `src/data`.
  */
 export type Palette = {
   ground: string;
@@ -24,6 +25,7 @@ export type Palette = {
 
 export const brand = {
   name: "Imole",
+  logo,
   nativeName: "Ìmọ́lẹ̀",
   nativeMeaning: "“light” in Yoruba",
   tagline: "Skincare made with hibiscus, shea and turmeric.",
