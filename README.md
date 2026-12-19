@@ -7,7 +7,7 @@ One-page, motion-led skincare storefront. The brief is in `CLAUDE.md`.
 
 ## Re-skin for another brand
 1. `src/config/brand.ts`: name, copy, palettes, photos, hero markers, WhatsApp number, currency, footer, photo credits
-2. `src/config/fonts.ts`: the typeface
+2. `src/config/fonts.ts` and `src/config/logo.ts`: the typeface and the wordmark
 3. `src/data/products.json` and `src/data/ingredients.json`: the range and the ingredient story
 
 ## Photos

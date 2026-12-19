@@ -4,8 +4,8 @@ import { AnimatePresence, useMotionValueEvent, useScroll } from "motion/react";
 import * as m from "motion/react-m";
 import { useRef, useState } from "react";
 import { brand } from "@/config/brand";
-import { nameScale } from "@/lib/format";
 import { DayNightToggle } from "./DayNightToggle";
+import { Logo } from "./Logo";
 import { MobileMenu } from "./MobileMenu";
 
 /**
@@ -62,11 +62,9 @@ export function Header() {
           <a
             href="#top"
             onClick={() => setOpen(false)}
-            className="mr-auto flex min-h-11 items-center gap-2 whitespace-nowrap font-semibold tracking-[-0.04em]"
-            style={{ fontSize: `${1.45 * nameScale(9)}rem` }}
+            className="mr-auto flex min-h-11 items-center"
           >
-            <span className="size-[0.8em] rounded-full bg-accent" aria-hidden="true" />
-            {brand.name}
+            <Logo className="h-9 w-auto md:h-10" />
           </a>
           <nav className="hidden gap-8 text-[0.95rem] font-medium md:flex">
             <a className="py-3 hover:text-accent-text" href="#products">{nav.products}</a>

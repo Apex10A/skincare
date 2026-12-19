@@ -1,17 +1,11 @@
 import { brand } from "@/config/brand";
-import { nameScale } from "@/lib/format";
+import { Logo } from "./Logo";
 
 export function Footer() {
   const { title, items } = brand.credits;
   return (
     <footer className="mx-auto max-w-[100rem] px-5 pb-36 pt-16 md:px-12">
-      <p
-        className="whitespace-nowrap font-medium leading-[0.8] tracking-[-0.075em]"
-        style={{ fontSize: `calc(min(33vw, 34rem) * ${nameScale(5)})` }}
-        aria-hidden="true"
-      >
-        {brand.name}
-      </p>
+      <Logo decorative className="w-[min(84vw,46rem)]" />
       <div className="mt-12 grid gap-8 text-muted md:grid-cols-2">
         <p className="max-w-[46ch]">{brand.footer}</p>
         <div className="text-sm">
