@@ -52,6 +52,34 @@
   }
 }
 
+/* ---------- Phone header: a floating bar that lifts off the page once you scroll ---------- */
+@media (width < 48rem) {
+  .bar {
+    inset: 0.5rem 0.5rem auto;
+    border: 1px solid transparent;
+    border-radius: 1.1rem;
+    transition: translate 0.45s var(--ease-out-soft), background-color 0.25s, border-color 0.25s, box-shadow 0.25s;
+  }
+  .bar[data-lifted="true"] {
+    border-color: var(--c-line);
+    background: var(--c-ground);
+    box-shadow: 0 10px 32px rgb(0 0 0 / 0.16);
+  }
+  .bar[data-away="true"] {
+    translate: 0 calc(-100% - 1.5rem);
+  }
+}
+.menu-button path {
+  transform-origin: center;
+  transition: transform 0.35s var(--ease-out-soft);
+}
+.menu-button[aria-expanded="true"] path {
+  transform: translateY(3px) rotate(45deg);
+}
+.menu-button[aria-expanded="true"] path + path {
+  transform: translateY(-3px) rotate(-45deg);
+}
+
 /* ---------- Hero ---------- */
 .hero {
   height: 170svh;
@@ -130,6 +158,18 @@
   }
 }
 
+/* Short phones: a smaller portrait keeps the headline off the face. */
+@media (width < 48rem) and (height < 45rem) {
+  .portrait {
+    height: 45svh;
+  }
+  .marker {
+    width: 3.3rem;
+    padding: 0.25rem;
+    font-size: 0.6rem;
+  }
+}
+
 /* ---------- Statement ---------- */
 .statement {
   height: 280svh;
@@ -165,11 +205,12 @@
 /* ---------- Ingredients: photos slide over each other while the words swap ---------- */
 .split {
   height: 340svh;
+  scroll-margin-top: -5rem; /* Lands fully pinned. */
 }
 .split-pin {
   position: sticky;
-  top: 4rem; /* Sits under the header. */
-  height: calc(100svh - 4rem);
+  top: 0;
+  height: 100svh;
   overflow: hidden;
   background: linear-gradient(var(--c-tint), var(--c-ground));
 }
@@ -194,6 +235,10 @@
   padding: 1.5rem 1.25rem 6.5rem;
 }
 @media (min-width: 768px) {
+  .split-pin {
+    top: 4rem; /* Sits under the header. */
+    height: calc(100svh - 4rem);
+  }
   .split-frame {
     inset: 0 50% 0 0;
   }
@@ -355,6 +400,8 @@
       }
     }
   }
+  .bar,
+  .menu-button path,
   .swatch-under,
   .sky-disc,
   .sky-rays,

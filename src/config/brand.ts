@@ -86,8 +86,15 @@ export const brand = {
     { label: "Soft", concern: "dryness", x: 43, y: 76 },
   ] satisfies { label: string; concern: Concern; x: number; y: number }[],
 
+  /** The phone menu. */
+  menu: [
+    { label: "Products", href: "#products", photo: "/photos/serum.webp" },
+    { label: "Ingredients", href: "#ingredients", photo: "/photos/turmeric.webp" },
+    { label: "Routine", href: "#routine", photo: "/photos/day-cream-skin.webp" },
+  ],
+
   copy: {
-    nav: { products: "Products", routine: "Routine", toNight: "Switch to night", toDay: "Switch to day" },
+    nav: { products: "Products", routine: "Routine", toNight: "Switch to night", toDay: "Switch to day", open: "Open menu", close: "Close menu" },
     hero: {
       headline: ["Skin that", "keeps", "the light"],
       cta: "Build your routine",

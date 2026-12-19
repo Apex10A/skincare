@@ -16,7 +16,7 @@ export function Ingredients({ products }: { products: Product[] }) {
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
   const scroll = useTransform(scrollYProgress, (p) => p * (items.length - 0.4));
   return (
-    <section ref={ref} className="split relative">
+    <section ref={ref} id="ingredients" className="split relative">
       <h2 className="sr-only">{brand.copy.story.title}</h2>
       <ul className="split-pin">
         {items.map((item, i) => (
