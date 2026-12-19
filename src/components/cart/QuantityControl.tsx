@@ -6,7 +6,7 @@ const button = "grid size-11 place-items-center rounded-full text-xl leading-non
 
 export function QuantityControl({ id, name, quantity }: { id: string; name: string; quantity: number }) {
   return (
-    <div className="inline-flex items-center rounded-full border border-line">
+    <div className="inline-flex items-center rounded-xl border border-line">
       <button type="button" className={button} aria-label={`Remove one ${name}`} onClick={() => setQuantity(id, quantity - 1)}>
         −
       </button>

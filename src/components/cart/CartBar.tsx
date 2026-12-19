@@ -31,7 +31,7 @@ export function CartBar({ products }: { products: Product[] }) {
       {count > 0 && (
         <m.aside
           aria-label={copy.title}
-          className="fixed inset-x-3 bottom-3 z-40 mx-auto max-w-xl rounded-[1.75rem] border border-line bg-ground p-2 shadow-[0_12px_40px_rgb(0_0_0/0.28)]"
+          className="fixed inset-x-3 bottom-3 z-40 mx-auto max-w-xl rounded-2xl border border-line bg-ground p-2 shadow-[0_12px_40px_rgb(0_0_0/0.28)]"
           initial={{ y: 140, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: 140, opacity: 0 }}
@@ -59,7 +59,7 @@ export function CartBar({ products }: { products: Product[] }) {
               aria-expanded={open}
               aria-controls="cart-sheet"
               onClick={() => setOpen(!open)}
-              className="min-h-13 flex-1 rounded-full px-3 text-left leading-tight"
+              className="min-h-13 flex-1 rounded-xl px-3 text-left leading-tight"
             >
               <RunningTotal value={total} />
               <span className="block text-sm text-muted">
@@ -70,7 +70,7 @@ export function CartBar({ products }: { products: Product[] }) {
               href={whatsappLink(orderMessage(products, cart, routine))}
               target="_blank"
               rel="noopener noreferrer"
-              className="grid min-h-13 place-items-center rounded-full bg-accent px-5 text-center text-[0.95rem] font-semibold leading-tight text-on-accent transition-transform active:scale-95"
+              className="grid min-h-13 place-items-center rounded-xl bg-accent px-5 text-center text-[0.95rem] font-semibold leading-tight text-on-accent transition-transform active:scale-95"
             >
               {copy.cta}
             </a>

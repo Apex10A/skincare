@@ -8,10 +8,9 @@
     "skinTypes": ["oily", "dry", "combination", "sensitive"],
     "concerns": ["dullness", "breakouts"],
     "keyIngredients": ["Hibiscus", "Aloe", "Glycerin"],
-    "description": "A soft red gel that rinses clean without leaving skin tight.",
-    "image": "product-1.webp",
-    "vessel": "pump",
-    "texture": { "kind": "gel", "base": "#B71F3B", "light": "#F08A97", "deep": "#7A0E23", "note": "Slippery, cool, barely foams" }
+    "description": "A soft gel that rinses clean without leaving skin tight.",
+    "photo": { "src": "/photos/cleanser.webp", "alt": "A hand holding a white pump bottle" },
+    "onSkin": { "src": "/photos/cleanser-skin.webp", "alt": "Hands covered in a soft lather", "note": "Slippery, cool, barely foams" }
   },
   {
     "id": "black-soap-clay-mask",
@@ -23,9 +22,8 @@
     "concerns": ["breakouts", "dullness"],
     "keyIngredients": ["Black soap", "Kaolin", "Plantain ash"],
     "description": "A dense evening mask for days when skin feels heavy.",
-    "image": "product-2.webp",
-    "vessel": "pot",
-    "texture": { "kind": "clay", "base": "#4A3429", "light": "#8B6D5A", "deep": "#281A13", "note": "Thick, matte, dries slowly" }
+    "photo": { "src": "/photos/mask.webp", "alt": "An open glass jar of black mask" },
+    "onSkin": { "src": "/photos/mask-skin.webp", "alt": "Woman wearing the black mask, looking to one side", "note": "Thick, matte, dries slowly" }
   },
   {
     "id": "vitamin-c-turmeric-serum",
@@ -37,9 +35,8 @@
     "concerns": ["dark spots", "dullness"],
     "keyIngredients": ["Vitamin C", "Turmeric", "Hyaluronic acid"],
     "description": "Golden drops that sink in fast and leave a quiet glow.",
-    "image": "product-3.webp",
-    "vessel": "dropper",
-    "texture": { "kind": "gel", "base": "#E09A22", "light": "#FFDF93", "deep": "#A8620C", "note": "Light, silky, gone in seconds" }
+    "photo": { "src": "/photos/serum.webp", "alt": "A hand holding a black dropper bottle against red" },
+    "onSkin": { "src": "/photos/serum-skin.webp", "alt": "A golden drop falling from a glass dropper", "note": "Light, silky, gone in seconds" }
   },
   {
     "id": "shea-baobab-day-cream",
@@ -51,9 +48,8 @@
     "concerns": ["dryness"],
     "keyIngredients": ["Shea butter", "Baobab oil", "Oat"],
     "description": "Whipped shea that melts on contact and sits well under SPF.",
-    "image": "product-4.webp",
-    "vessel": "jar",
-    "texture": { "kind": "cream", "base": "#F4E2BD", "light": "#FFF8E8", "deep": "#D4B684", "note": "Whipped, rich, melts to satin" }
+    "photo": { "src": "/photos/day-cream.webp", "alt": "Woman smiling with an open jar of cream" },
+    "onSkin": { "src": "/photos/day-cream-skin.webp", "alt": "Woman smoothing cream onto her cheek", "note": "Whipped, rich, melts to satin" }
   },
   {
     "id": "niacinamide-night-treatment",
@@ -65,9 +61,8 @@
     "concerns": ["dark spots", "breakouts"],
     "keyIngredients": ["Niacinamide", "Squalane", "Cocoa extract"],
     "description": "An overnight cream that does its work while you sleep.",
-    "image": "product-5.webp",
-    "vessel": "jar",
-    "texture": { "kind": "cream", "base": "#D9A892", "light": "#F7DCCD", "deep": "#A87059", "note": "Cushiony, slow to absorb" }
+    "photo": { "src": "/photos/night-cream.webp", "alt": "Fingers lifting cream from a glass jar" },
+    "onSkin": { "src": "/photos/night-cream-skin.webp", "alt": "Cream being worked into the back of a hand", "note": "Cushiony, slow to absorb" }
   },
   {
     "id": "mineral-spf-40-fluid",
@@ -77,10 +72,9 @@
     "time": "am",
     "skinTypes": ["oily", "dry", "combination", "sensitive"],
     "concerns": ["dark spots"],
-    "keyIngredients": ["Zinc oxide", "Cocoa tint", "Vitamin E"],
-    "description": "A tinted mineral fluid made to disappear on deeper skin.",
-    "image": "product-6.webp",
-    "vessel": "tube",
-    "texture": { "kind": "gel", "base": "#A86A43", "light": "#E0AE87", "deep": "#75431F", "note": "Runny, tinted, no white cast" }
+    "keyIngredients": ["Zinc oxide", "Cocoa butter", "Vitamin E"],
+    "description": "A light mineral fluid made to disappear on deeper skin.",
+    "photo": { "src": "/photos/spf.webp", "alt": "White fluid poured from a tube into an open palm" },
+    "onSkin": { "src": "/photos/spf-skin.webp", "alt": "Two bare hands with an even finish", "note": "Light, fluid, no white cast" }
   }
 ]

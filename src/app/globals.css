@@ -11,7 +11,7 @@
   --color-gold: var(--c-gold);
   --color-line: var(--c-line);
   --color-glow: var(--c-glow);
-  --font-display: var(--font-display-face), serif;
+  --color-tint: var(--c-tint);
   --font-sans: var(--font-text-face), sans-serif;
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -30,10 +30,9 @@
   h1,
   h2,
   h3 {
-    @apply font-display;
-    font-weight: 400;
-    line-height: 1.02;
-    letter-spacing: -0.02em;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.045em;
     text-wrap: balance;
   }
   button,
@@ -59,116 +58,142 @@
   }
 }
 
-/* ---------- Stage: hero + scroll story ----------
-   Motion writes --p (0 hero, 1 story), --t and --o. Layout per screen size lives here.
-   They change every frame, so they must not inherit: otherwise the browser restyles
-   every SVG inside. Set them directly on each element that reads them. */
-@property --p {
-  syntax: "<number>";
-  inherits: false;
-  initial-value: 0;
+/* ---------- Hero ---------- */
+.hero {
+  height: 170svh;
 }
-@property --t {
-  syntax: "<number>";
-  inherits: false;
-  initial-value: 1;
-}
-@property --o {
-  syntax: "<number>";
-  inherits: false;
-  initial-value: 0;
-}
-.stage {
-  height: calc((var(--travel) + 1) * 100svh);
-}
-.stage-pin {
+.hero-pin {
   position: sticky;
   top: 0;
   height: 100svh;
   overflow: hidden;
   isolation: isolate;
 }
-.bottle {
-  --dx: -24vw;
-  --dy: -23svh;
-  --shrink: 0.16;
+.hero-glow {
   position: absolute;
-  right: 4vw;
-  bottom: 5svh;
-  height: min(50svh, 112vw);
-  aspect-ratio: 240 / 420;
-  transform: translate3d(calc(var(--p, 0) * var(--dx)), calc(var(--p, 0) * var(--dy)), 0)
-    scale(calc(1 - var(--p, 0) * var(--shrink)));
-  will-change: transform;
-}
-.glow {
-  position: absolute;
-  right: -34vw;
-  bottom: -2svh;
-  width: 125vw;
+  left: 50%;
+  top: 4svh;
+  width: min(150vw, 120svh);
   aspect-ratio: 1;
-  border-radius: 50%;
-  background: radial-gradient(circle, var(--c-glow) 0 34%, transparent 69%);
-  opacity: 0.75;
-  transform: translate3d(calc(var(--p, 0) * -18vw), calc(var(--p, 0) * -27svh), 0);
+  translate: -50% 0;
+  background: radial-gradient(circle, var(--c-glow), transparent 64%);
 }
-[data-theme="night"] .glow {
-  opacity: 0.2;
+.portrait {
+  position: absolute;
+  left: 52%;
+  top: 4.25rem;
+  height: 76svh;
+  aspect-ratio: 1601 / 2243;
+  translate: -50% 0;
 }
-.glow,
-.field,
-.story-art {
+/* Scales towards the face, so scrolling reads as leaning in. */
+.portrait-zoom {
+  height: 100%;
+  transform-origin: 44% 28%;
   will-change: transform;
 }
-.field {
-  opacity: calc(1 - var(--p, 0));
-  transform: scale(calc(1 + var(--p, 0) * 0.35));
+.portrait img {
+  mask-image: linear-gradient(#000 52%, transparent 76%);
+}
+.marker {
+  position: absolute;
+  width: 4.1rem;
+  aspect-ratio: 1;
+  display: flex;
+  align-items: flex-end;
+  padding: 0.35rem;
+  border: 1px solid rgb(255 255 255 / 0.75);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.05;
+  text-shadow: 0 1px 4px rgb(0 0 0 / 0.7);
+  transition: background-color 0.25s, scale 0.25s var(--ease-out-soft);
+  animation: marker 0.7s var(--ease-out-soft) backwards;
+}
+.marker::before {
+  content: "";
+  position: absolute;
+  left: 0.4rem;
+  top: 0.4rem;
+  width: 0.3rem;
+  aspect-ratio: 1;
+  background: #fff;
+}
+.marker:active {
+  scale: 0.94;
+}
+@media (hover: hover) {
+  .marker:hover {
+    background: rgb(255 255 255 / 0.16);
+    scale: 1.06;
+  }
 }
 @media (min-width: 768px) {
-  .bottle {
-    --dx: -44vw;
-    --dy: 0svh;
-    --shrink: 0.06;
-    right: 17vw;
-    bottom: 10svh;
-    height: min(74svh, 56vw);
+  .portrait {
+    left: 51%;
+    top: 4.5rem;
+    height: max(112svh, 46rem);
   }
-  .glow {
-    right: -4vw;
-    bottom: auto;
-    top: 50%;
-    width: min(66vw, 125svh);
-    margin-top: calc(min(66vw, 125svh) / -2);
-    transform: translate3d(calc(var(--p, 0) * -44vw), 0, 0);
+  .portrait img {
+    mask-image: linear-gradient(#000 58%, transparent 80%);
+  }
+  .marker {
+    width: 5.4rem;
+    font-size: 0.8rem;
   }
 }
 
-.story-card {
+/* ---------- Statement ---------- */
+.statement {
+  height: 210svh;
+}
+.statement-pin {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+
+/* ---------- Ingredients: photos slide over each other while the words swap ---------- */
+.split {
+  height: 340svh;
+}
+.split-pin {
+  position: sticky;
+  top: 4rem; /* Sits under the header. */
+  height: calc(100svh - 4rem);
+  overflow: hidden;
+  background: linear-gradient(var(--c-tint), var(--c-ground));
+}
+.split-item {
   position: absolute;
-  inset: auto 1.25rem 7svh;
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-  opacity: var(--o, 0);
-  transform: translate3d(calc(var(--t, 1) * 62vw), 0, 0);
-  will-change: transform, opacity;
+  inset: 0;
 }
-/* The art trails the words a little, which gives the card its weight. */
-.story-art {
-  transform: translate3d(calc(var(--t, 1) * 34vw), 0, 0) rotate(calc(var(--t, 1) * 70deg));
+.split-frame {
+  position: absolute;
+  inset: 0 0 46% 0;
+  overflow: hidden;
 }
-@media (max-width: 767px) {
-  .story-art {
-    align-self: flex-end;
-    margin-bottom: -2.25rem;
-  }
+.split-photo {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+.split-text {
+  position: absolute;
+  inset: 54% 0 0 0;
+  padding: 1.5rem 1.25rem 6.5rem;
 }
 @media (min-width: 768px) {
-  .story-card {
-    inset: 0 5vw 0 48vw;
-    justify-content: center;
-    gap: 1.5rem;
-    transform: translate3d(calc(var(--t, 1) * 34vw), 0, 0);
+  .split-frame {
+    inset: 0 50% 0 0;
+  }
+  .split-text {
+    inset: 0 0 0 50%;
+    padding: 5rem 5vw 3rem;
   }
 }
 
@@ -183,115 +208,71 @@
     opacity: 0;
   }
 }
-@keyframes bottle-enter {
+@keyframes marker {
   from {
     opacity: 0;
-    transform: translate3d(0, 26%, 0) rotate(9deg);
+    scale: 1.7;
   }
 }
-@keyframes bottle-float {
+@keyframes lean-in {
   from {
-    transform: translate3d(0, 1.4%, 0) rotate(3deg);
-  }
-  to {
-    transform: translate3d(0, -2.2%, 0) rotate(6.5deg);
-  }
-}
-@keyframes drift {
-  from {
-    transform: translate3d(-8%, 10%, 0) rotate(var(--turn));
-  }
-  to {
-    transform: translate3d(10%, -14%, 0) rotate(calc(var(--turn) + 26deg));
+    opacity: 0;
+    scale: 1.07;
   }
 }
 .rise {
   animation: rise 0.9s var(--ease-out-soft) backwards;
 }
-.bottle-enter {
-  animation: bottle-enter 1.7s var(--ease-out-soft) backwards;
-}
-.bottle-float {
-  animation: bottle-float 7s ease-in-out infinite alternate;
-}
-.drift {
-  animation: drift var(--secs) ease-in-out infinite alternate;
-}
-.stage[data-active="false"] :is(.bottle-float, .drift) {
-  animation-play-state: paused;
+.lean-in {
+  transform-origin: 44% 28%;
+  animation: lean-in 1.5s var(--ease-out-soft) backwards;
 }
 
-/* Reduced motion: nothing pinned, nothing floating. Hero, then a plain stacked story. */
+/* Reduced motion: nothing pinned, nothing sliding. Plain stacked sections with fades. */
 @media (prefers-reduced-motion: reduce) {
-  .stage {
-    height: auto;
-  }
-  .stage-pin {
-    position: relative;
-    height: auto;
-    overflow: clip;
-  }
-  .stage-move,
-  .hero-copy {
+  .hero {
     height: 100svh;
   }
-  .stage-move {
-    bottom: auto;
+  .statement,
+  .split {
+    height: auto;
   }
-  .hero-copy {
+  .statement-pin,
+  .split-pin {
     position: relative;
+    height: auto;
+  }
+  .statement-pin {
+    min-height: 100svh;
+  }
+  .portrait-zoom,
+  .hero-copy,
+  .word,
+  .statement-photo,
+  .split-photo,
+  .split-text {
+    transform: none !important;
     opacity: 1 !important;
     visibility: visible !important;
-    transform: none !important;
   }
-  .bottle,
-  .field,
-  .glow,
-  .story-art {
-    transform: none;
-    opacity: 1;
-  }
-  .glow {
-    opacity: 0.6;
-  }
-  .story {
-    display: grid;
-    gap: 4rem;
-    max-width: 90rem;
-    margin-inline: auto;
-    padding: 4rem 1.25rem;
-  }
-  .story-card {
-    position: static;
-    opacity: 1;
-    transform: none;
-  }
-  .story-art {
-    align-self: flex-start;
-    margin-bottom: 0;
+  .split-item {
+    position: relative;
+    height: 100svh;
   }
   .rise,
-  .bottle-enter {
+  .lean-in,
+  .marker {
     animation: fade 0.5s ease-out backwards;
-  }
-  .bottle-float,
-  .drift {
-    animation: none;
-  }
-  .bottle-float {
-    transform: rotate(4deg);
-  }
-  .drift {
-    transform: rotate(var(--turn));
   }
 }
 
-/* ---------- Texture swatch ---------- */
-.swatch-smear {
-  clip-path: polygon(0 0, 0 0, -30% 100%, -30% 100%);
+/* ---------- Photo wipe: product, then product on skin ---------- */
+.swatch-over {
+  clip-path: polygon(0 0, 130% 0, 130% 100%, -30% 100%);
   transition: clip-path 0.75s var(--ease-out-soft);
 }
-.swatch-product {
+.swatch-under {
+  transform: scale(1.1);
   transition: transform 0.75s var(--ease-out-soft);
 }
 .swatch-note {
@@ -311,11 +292,11 @@
 }
 .swatch {
   @variant shown {
-    .swatch-smear {
-      clip-path: polygon(0 0, 130% 0, 100% 100%, -30% 100%);
+    .swatch-over {
+      clip-path: polygon(130% 0, 130% 0, 130% 100%, 100% 100%);
     }
-    .swatch-product {
-      transform: translate3d(19%, 3%, 0) rotate(7deg) scale(0.84);
+    .swatch-under {
+      transform: none;
     }
     .swatch-note {
       opacity: 1;
@@ -353,19 +334,18 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .swatch-smear {
+  .swatch-over {
     clip-path: none !important;
-    opacity: 0;
     transition: opacity 0.3s;
   }
   .swatch {
     @variant shown {
-      .swatch-smear {
-        opacity: 1;
+      .swatch-over {
+        opacity: 0;
       }
     }
   }
-  .swatch-product,
+  .swatch-under,
   .sky-disc,
   .sky-rays,
   .sky-shadow {

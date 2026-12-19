@@ -1,20 +1,32 @@
 [
   {
-    "art": "hibiscus",
     "name": "Hibiscus",
     "role": "Softens",
-    "body": "Known as zobo when you drink it. On skin, the petals give a gentle, slippery gel that cleans without stripping."
+    "body": "Known as zobo when you drink it. On skin, the petals give a gentle, slippery gel that cleans without stripping.",
+    "photo": {
+      "src": "/photos/hibiscus.webp",
+      "alt": "A red hibiscus flower in full bloom"
+    },
+    "productId": "hibiscus-gel-cleanser"
   },
   {
-    "art": "shea",
     "name": "Shea",
     "role": "Cushions",
-    "body": "Pressed from the nut into a butter that turns to oil at body heat, so it spreads thin and stays put."
+    "body": "Pressed from the nut into a butter that turns to oil at body heat, so it spreads thin and stays put.",
+    "photo": {
+      "src": "/photos/shea.webp",
+      "alt": "A sack of shea nuts"
+    },
+    "productId": "shea-baobab-day-cream"
   },
   {
-    "art": "turmeric",
     "name": "Turmeric",
     "role": "Warms",
-    "body": "A root with a long history in skin rituals. Here it gives the serum its colour and its sunlit finish."
+    "body": "A root with a long history in skin rituals. Here it gives the serum its colour and its sunlit finish.",
+    "photo": {
+      "src": "/photos/turmeric.webp",
+      "alt": "A spoonful of ground turmeric on black"
+    },
+    "productId": "vitamin-c-turmeric-serum"
   }
 ]

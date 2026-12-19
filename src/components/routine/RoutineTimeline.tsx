@@ -3,10 +3,10 @@
 import { AnimatePresence } from "motion/react";
 import * as m from "motion/react-m";
 import { settle } from "@/lib/motion";
-import type { Concern, ShopProduct, SkinType } from "@/types/product";
+import type { Concern, Product, SkinType } from "@/types/product";
 import { RoutineStep } from "./RoutineStep";
 
-type Props = { items: ShopProduct[]; skin: SkinType; concern: Concern; onRemove: (id: string) => void };
+type Props = { items: Product[]; skin: SkinType; concern: Concern; onRemove: (id: string) => void };
 
 export function RoutineTimeline({ items, skin, concern, onRemove }: Props) {
   return (

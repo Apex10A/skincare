@@ -18,7 +18,7 @@ export function SkinPicker<T extends string>({ name, legend, options, value, onP
         {options.map((o) => (
           <label
             key={o}
-            className="relative grid min-h-12 cursor-pointer place-items-center rounded-full border border-line px-5 transition-[transform,background-color,color] duration-200 active:scale-95 has-checked:border-accent has-checked:bg-accent has-checked:text-on-accent has-focus-visible:outline-3 has-focus-visible:outline-offset-3 has-focus-visible:outline-accent-text"
+            className="relative grid min-h-12 cursor-pointer place-items-center rounded-xl border border-line px-5 transition-[transform,background-color,color] duration-200 active:scale-95 has-checked:border-accent has-checked:bg-accent has-checked:text-on-accent has-focus-visible:outline-3 has-focus-visible:outline-offset-3 has-focus-visible:outline-accent-text"
           >
             <input type="radio" name={name} value={o} checked={value === o} onChange={() => onPick(o)} className="sr-only" />
             {capitalise(o)}

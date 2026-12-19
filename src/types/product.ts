@@ -6,8 +6,7 @@ export type Step = (typeof STEPS)[number];
 export type SkinType = (typeof SKIN_TYPES)[number];
 export type Concern = (typeof CONCERNS)[number];
 export type Time = "am" | "pm";
-export type VesselKind = "pump" | "jar" | "dropper" | "tube" | "pot";
-export type TextureKind = "gel" | "clay" | "cream";
+export type Photo = { src: string; alt: string };
 
 export type Product = {
   id: string;
@@ -19,11 +18,9 @@ export type Product = {
   concerns: Concern[];
   keyIngredients: string[];
   description: string;
-  /** File name expected in /public/products. An SVG stands in until it exists. */
-  image: string;
-  vessel: VesselKind;
-  texture: { kind: TextureKind; base: string; light: string; deep: string; note: string };
+  photo: Photo;
+  /** The second photo, wiped across on hover or tap. */
+  onSkin: Photo & { note: string };
 };
 
-/** A product with its image resolved on the server: a URL, or null for the SVG. */
-export type ShopProduct = Product & { imageSrc: string | null };
+export type Ingredient = { name: string; role: string; body: string; photo: Photo; productId: string };

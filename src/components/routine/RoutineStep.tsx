@@ -1,8 +1,8 @@
-import { ProductImage } from "@/components/products/ProductImage";
+import Image from "next/image";
 import { capitalise, formatPrice } from "@/lib/format";
-import type { Concern, ShopProduct, SkinType } from "@/types/product";
+import type { Concern, Product, SkinType } from "@/types/product";
 
-type Props = { product: ShopProduct; skin: SkinType; concern: Concern; onRemove: () => void };
+type Props = { product: Product; skin: SkinType; concern: Concern; onRemove: () => void };
 
 export function RoutineStep({ product, skin, concern, onRemove }: Props) {
   const suits = product.skinTypes.includes(skin);
@@ -12,11 +12,13 @@ export function RoutineStep({ product, skin, concern, onRemove }: Props) {
       ? `Picked to help with ${concern}`
       : `Suits ${skin} skin`;
   return (
-    <div className="flex items-center gap-3 rounded-3xl bg-surface p-3 pr-2 md:gap-6 md:p-5">
-      <ProductImage product={product} sizes="96px" className="h-24 w-16 shrink-0 md:h-32 md:w-24" />
+    <div className="flex items-center gap-3 rounded-2xl bg-surface p-3 pr-2 md:gap-6">
+      <div className="relative h-24 w-20 shrink-0 overflow-hidden rounded-xl md:h-32 md:w-28">
+        <Image src={product.photo.src} alt="" fill sizes="112px" className="object-cover" />
+      </div>
       <div className="min-w-0 flex-1">
         <p className="text-sm font-semibold text-accent-text">{capitalise(product.step)}</p>
-        <h3 className="text-xl leading-tight md:text-3xl">{product.name}</h3>
+        <h3 className="text-xl leading-tight tracking-[-0.03em] md:text-2xl">{product.name}</h3>
         <p className="mt-1 text-sm text-muted md:text-base">
           {reason}. {formatPrice(product.price)}
         </p>
