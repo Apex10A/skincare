@@ -1,6 +1,10 @@
+import * as m from "motion/react-m";
 import { brand } from "@/config/brand";
 import type { Product } from "@/types/product";
 import { ProductCard } from "./ProductCard";
+
+const hidden = { opacity: 0, y: 70 };
+const shown = { opacity: 1, y: 0 };
 
 export function ProductShelf({ products }: { products: Product[] }) {
   const { title, hint } = brand.copy.products;
@@ -12,9 +16,16 @@ export function ProductShelf({ products }: { products: Product[] }) {
       </div>
       {/* The middle column hangs lower, so the rows never line up like a catalogue. */}
       <ul className="mt-12 grid gap-14 md:mt-20 md:grid-cols-3 md:gap-x-5 md:gap-y-20 md:pb-24">
-        {products.map((p) => (
+        {products.map((p, i) => (
           <li key={p.id} className="md:nth-[3n+2]:translate-y-24">
-            <ProductCard product={p} />
+            <m.div
+              initial={hidden}
+              whileInView={shown}
+              viewport={{ once: true, margin: "0px 0px -12% 0px" }}
+              transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1], delay: (i % 3) * 0.08 }}
+            >
+              <ProductCard product={p} />
+            </m.div>
           </li>
         ))}
       </ul>

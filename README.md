@@ -14,11 +14,13 @@ One-page, motion-led skincare storefront. The brief is in `CLAUDE.md`.
 All photos are in `public/photos`. To change one, replace the file or point to a new one in the files above.
 Each product has two: `photo`, and `onSkin`, which wipes across on hover or tap. Both are cropped 4:5.
 
-The hero is a portrait with its background removed:
+The hero is a short clip of a person, cut out and looped:
 
-    python scripts/cutout.py assets/raw/portrait.jpg public/photos/hero.webp
+    python scripts/hero_video.py clip.mp4 --start 5.9 --end 9.4 --crop 330 0 1330 1012
 
-Then move the `markers` in `brand.ts` to suit the new face.
+It writes a day and a night file, because the page's background colour is baked in (that keeps it smooth on
+phones). Changing `ground` in `brand.ts` means running it again with `--day` and `--night`. Set the crop size in
+`photos.hero` and move the `markers` in `brand.ts` to suit the new face.
 
-The current photos are from Burst (free for commercial use) and Wikimedia Commons. The hibiscus and turmeric
+The hero clip is from Coverr and the photos are from Burst (both free for commercial use) and Wikimedia Commons. The hibiscus and turmeric
 photos need the credits in the footer for as long as they are used.

@@ -1,46 +1,56 @@
 "use client";
 
-import { useScroll, useTransform, type MotionValue } from "motion/react";
+import { useScroll, useSpring, useTransform, type MotionStyle, type MotionValue } from "motion/react";
 import * as m from "motion/react-m";
 import Image from "next/image";
-import { useRef } from "react";
+import { useRef, type CSSProperties } from "react";
 import { brand } from "@/config/brand";
 
 const words = brand.copy.statement.split(" ");
+const photos = brand.photos.statement;
 
-/** Position, tilt and how far each small photo travels while the sentence fills in. */
+/**
+ * Where each photo lands, measured from the middle of the screen: [x in vw, y in svh] on phones, then on
+ * wider screens. `pile` and `tilt` are its angle in the pile and once it has landed.
+ */
 const places = [
-  { className: "left-[7%] top-[13%] w-24 -rotate-6 md:left-[12%] md:top-[12%] md:w-36", travel: 60 },
-  { className: "right-[8%] top-[10%] w-20 rotate-6 md:right-[14%] md:top-[9%] md:w-32", travel: 130 },
-  { className: "bottom-[11%] left-[12%] w-20 rotate-3 md:bottom-[9%] md:left-[20%] md:w-32", travel: 110 },
-  { className: "bottom-[8%] right-[10%] w-28 -rotate-3 md:bottom-[8%] md:right-[18%] md:w-40", travel: 70 },
+  { phone: [-31, -31], wide: [-37, -25], pile: -14, tilt: -6, size: "w-24 md:w-40" },
+  { phone: [2, -32], wide: [3, -31], pile: 9, tilt: 4, size: "w-20 md:w-28" },
+  { phone: [33, -29], wide: [36, -22], pile: 16, tilt: 7, size: "w-20 md:w-36" },
+  { phone: [-32, 29], wide: [-33, 25], pile: -8, tilt: 5, size: "w-20 md:w-36" },
+  { phone: [1, 34], wide: [-3, 35], pile: 5, tilt: -4, size: "w-20 md:w-28" },
+  { phone: [31, 30], wide: [37, 24], pile: -3, tilt: -5, size: "w-24 md:w-40" },
 ];
 
+/** The photos arrive as one pile, deal themselves out to the edges, and the sentence fills the space they leave. */
 export function Statement() {
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
-  const { scrollYProgress: passing } = useScroll({ target: ref, offset: ["start end", "end start"] });
+  const textOpacity = useTransform(scrollYProgress, [0.12, 0.32], [0, 1]);
   return (
     <section ref={ref} className="statement relative">
       <div className="statement-pin px-5 md:px-12">
-        {brand.photos.statement.map((src, i) => (
-          <Photo key={src} src={src} place={places[i % places.length]} progress={passing} />
-        ))}
-        <p className="max-w-[17ch] text-center text-[clamp(2.1rem,9.2vw,3rem)] font-medium leading-[1.02] tracking-[-0.05em] md:max-w-[22ch] md:text-[clamp(3rem,5vw,5.5rem)]">
+        <m.p
+          className="statement-text max-w-[17ch] text-center text-[clamp(2.1rem,9.2vw,3rem)] font-medium leading-[1.02] tracking-[-0.05em] md:max-w-[22ch] md:text-[clamp(3rem,5vw,5.5rem)]"
+          style={{ opacity: textOpacity }}
+        >
           {words.map((word, i) => (
             <Word key={i} index={i} progress={scrollYProgress}>
               {word}
             </Word>
           ))}
-        </p>
+        </m.p>
+        {photos.map((src, i) => (
+          <Photo key={src} src={src} index={i} progress={scrollYProgress} />
+        ))}
       </div>
     </section>
   );
 }
 
 function Word({ children, index, progress }: { children: string; index: number; progress: MotionValue<number> }) {
-  const start = (index / words.length) * 0.82;
-  const opacity = useTransform(progress, [start, start + 0.1], [0.14, 1]);
+  const start = 0.33 + (index / words.length) * 0.54;
+  const opacity = useTransform(progress, [start, start + 0.08], [0.14, 1]);
   return (
     <>
       <m.span className="word" style={{ opacity }}>{children}</m.span>{" "}
@@ -48,12 +58,21 @@ function Word({ children, index, progress }: { children: string; index: number; 
   );
 }
 
-function Photo({ src, place, progress }: { src: string; place: (typeof places)[number]; progress: MotionValue<number> }) {
-  const y = useTransform(progress, [0, 1], [place.travel, -place.travel]);
+function Photo({ src, index, progress }: { src: string; index: number; progress: MotionValue<number> }) {
+  const { phone, wide, pile, tilt, size } = places[index % places.length];
+  // The top photo leaves first. After landing, each one keeps drifting outwards a little.
+  const start = 0.02 + (photos.length - 1 - index) * 0.018;
+  const target = useTransform(progress, [start, start + 0.24, 1], [0, 1, 1.1]);
+  const spread = useSpring(target, { stiffness: 130, damping: 19, mass: 0.7 });
+  const place = {
+    "--x": `${phone[0]}vw`, "--y": `${phone[1]}svh`,
+    "--wide-x": `${wide[0]}vw`, "--wide-y": `${wide[1]}svh`,
+    "--pile": `${pile}deg`, "--tilt": `${tilt}deg`,
+  } as CSSProperties;
   return (
-    <div className={`absolute ${place.className}`}>
-      <m.div className="statement-photo relative aspect-4/5 overflow-hidden rounded-xl" style={{ y }}>
-        <Image src={src} alt="" fill sizes="160px" className="object-cover" />
+    <div className="statement-place" style={place}>
+      <m.div className={`statement-photo relative aspect-4/5 overflow-hidden rounded-xl ${size}`} style={{ "--spread": spread } as MotionStyle}>
+        <Image src={src} alt="" fill sizes="(min-width: 768px) 240px, 150px" className="object-cover" />
       </m.div>
     </div>
   );

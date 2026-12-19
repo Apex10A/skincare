@@ -2,11 +2,10 @@
 
 import { useInView, useScroll, useTransform } from "motion/react";
 import * as m from "motion/react-m";
-import Image from "next/image";
 import { useRef } from "react";
-import { brand } from "@/config/brand";
 import { usePointerDrift } from "@/hooks/usePointerDrift";
 import { HeroCopy } from "./HeroCopy";
+import { HeroVideo } from "./HeroVideo";
 import { Markers } from "./Markers";
 
 /** The portrait stays pinned and leans in as the page starts to scroll. */
@@ -23,15 +22,13 @@ export function Hero({ productCount }: { productCount: number }) {
   const driftX = useTransform(x, (v) => v * -12);
   const driftY = useTransform(y, (v) => v * -8);
 
-  const { hero } = brand.photos;
   return (
     <section ref={ref} className="hero relative">
       <div className="hero-pin">
-        <div className="hero-glow" />
         <div className="portrait">
           <m.div className="portrait-zoom" style={{ scale, x: driftX, y: driftY }}>
             <div className="lean-in relative h-full">
-              <Image src={hero.src} alt={hero.alt} width={hero.width} height={hero.height} sizes="(min-width: 768px) 80svh, 55svh" preload className="h-full w-full" />
+              <HeroVideo active={inView} />
               <Markers />
             </div>
           </m.div>

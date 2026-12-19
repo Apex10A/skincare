@@ -52,12 +52,6 @@
   }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  html {
-    scroll-behavior: smooth;
-  }
-}
-
 /* ---------- Hero ---------- */
 .hero {
   height: 170svh;
@@ -69,31 +63,26 @@
   overflow: hidden;
   isolation: isolate;
 }
-.hero-glow {
-  position: absolute;
-  left: 50%;
-  top: 4svh;
-  width: min(150vw, 120svh);
-  aspect-ratio: 1;
-  translate: -50% 0;
-  background: radial-gradient(circle, var(--c-glow), transparent 64%);
-}
 .portrait {
   position: absolute;
-  left: 52%;
-  top: 4.25rem;
-  height: 76svh;
-  aspect-ratio: 1601 / 2243;
+  left: 53%;
+  top: 4rem;
+  height: 62svh;
+  aspect-ratio: 1330 / 1012;
   translate: -50% 0;
 }
 /* Scales towards the face, so scrolling reads as leaning in. */
 .portrait-zoom {
   height: 100%;
-  transform-origin: 44% 28%;
+  transform-origin: 47% 40%;
   will-change: transform;
 }
-.portrait img {
-  mask-image: linear-gradient(#000 52%, transparent 76%);
+.hero-still-night,
+[data-theme="night"] .hero-still-day {
+  opacity: 0;
+}
+[data-theme="night"] .hero-still-night {
+  opacity: 1;
 }
 .marker {
   position: absolute;
@@ -131,12 +120,8 @@
 }
 @media (min-width: 768px) {
   .portrait {
-    left: 51%;
-    top: 4.5rem;
-    height: max(112svh, 46rem);
-  }
-  .portrait img {
-    mask-image: linear-gradient(#000 58%, transparent 80%);
+    left: 57%;
+    height: 92svh;
   }
   .marker {
     width: 5.4rem;
@@ -146,7 +131,7 @@
 
 /* ---------- Statement ---------- */
 .statement {
-  height: 210svh;
+  height: 280svh;
 }
 .statement-pin {
   position: sticky;
@@ -155,6 +140,25 @@
   overflow: hidden;
   display: grid;
   place-items: center;
+}
+
+.statement-text,
+.statement-place {
+  grid-area: 1 / 1;
+}
+/* --spread runs from 0 (one pile in the middle) to 1 (dealt out to the edges). */
+.statement-photo {
+  --spread: 0;
+  transform: translate3d(calc(var(--x) * var(--spread)), calc(var(--y) * var(--spread)), 0)
+    rotate(calc(var(--pile) + (var(--tilt) - var(--pile)) * var(--spread)))
+    scale(calc(1.75 - 0.75 * min(var(--spread), 1)));
+  will-change: transform;
+}
+@media (min-width: 768px) {
+  .statement-photo {
+    --x: var(--wide-x);
+    --y: var(--wide-y);
+  }
 }
 
 /* ---------- Ingredients: photos slide over each other while the words swap ---------- */
@@ -180,6 +184,7 @@
 .split-photo {
   position: absolute;
   inset: 0;
+  overflow: hidden;
   will-change: transform;
 }
 .split-text {
@@ -224,7 +229,7 @@
   animation: rise 0.9s var(--ease-out-soft) backwards;
 }
 .lean-in {
-  transform-origin: 44% 28%;
+  transform-origin: 47% 40%;
   animation: lean-in 1.5s var(--ease-out-soft) backwards;
 }
 
@@ -248,12 +253,16 @@
   .portrait-zoom,
   .hero-copy,
   .word,
-  .statement-photo,
+  .statement-text,
   .split-photo,
+  .split-zoom,
   .split-text {
     transform: none !important;
     opacity: 1 !important;
     visibility: visible !important;
+  }
+  .statement-photo {
+    --spread: 1 !important;
   }
   .split-item {
     position: relative;

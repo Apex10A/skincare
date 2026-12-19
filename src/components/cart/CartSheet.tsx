@@ -15,7 +15,7 @@ export function CartSheet({ lines, onReset }: Props) {
           {reset}
         </button>
       </div>
-      <ul className="mt-2 max-h-[45svh] overflow-y-auto overscroll-contain">
+      <ul data-lenis-prevent className="mt-2 max-h-[45svh] overflow-y-auto overscroll-contain">
         {lines.map(({ product, quantity, subtotal }) => (
           <li key={product.id} className="flex items-center justify-between gap-3 py-2">
             <div className="min-w-0">

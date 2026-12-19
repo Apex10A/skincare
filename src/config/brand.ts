@@ -51,7 +51,7 @@ export const brand = {
       tint: "#FFE6B8",
     },
     night: {
-      ground: "#0E0B09",
+      ground: "#0D0B0A",
       surface: "#1D1815",
       ink: "#F7F3EE",
       muted: "#ADA49C",
@@ -65,19 +65,25 @@ export const brand = {
     },
   } satisfies Record<"day" | "night", Palette>,
 
-  /** Files in /public/photos. The hero is a cutout with a transparent background. */
+  /** The hero loop has the ground colour baked in, so there is one file per palette. See scripts/hero_video.py. */
   photos: {
-    hero: { src: "/photos/hero.webp", width: 1601, height: 2243, alt: "Woman with short natural hair and gold hoops, looking at the camera" },
+    hero: {
+      day: { video: "/video/hero-day.mp4", still: "/video/hero-day.webp" },
+      night: { video: "/video/hero-night.mp4", still: "/video/hero-night.webp" },
+      width: 1330,
+      height: 1012,
+      alt: "Woman with long curly hair smiling at the camera in warm sunlight",
+    },
     routine: { src: "/photos/gold.webp", alt: "Woman in a marigold jacket against a marigold wall" },
-    statement: ["/photos/serum-skin.webp", "/photos/hibiscus.webp", "/photos/spf-skin.webp", "/photos/serum.webp"],
+    statement: ["/photos/day-cream-skin.webp", "/photos/turmeric.webp", "/photos/spf-skin.webp", "/photos/hibiscus.webp", "/photos/shea.webp", "/photos/serum.webp"],
   },
 
-  /** Squares on the hero portrait. Each one starts the routine with that concern. x and y are % of the photo. */
+  /** Squares on the hero portrait. Each one starts the routine with that concern. x and y are % of the video frame. */
   markers: [
-    { label: "Glow", concern: "dullness", x: 33, y: 16 },
-    { label: "Even tone", concern: "dark spots", x: 51, y: 31 },
-    { label: "Clear", concern: "breakouts", x: 44, y: 49 },
-    { label: "Soft", concern: "dryness", x: 62, y: 46 },
+    { label: "Glow", concern: "dullness", x: 40, y: 20 },
+    { label: "Even tone", concern: "dark spots", x: 53, y: 37 },
+    { label: "Clear", concern: "breakouts", x: 37, y: 41 },
+    { label: "Soft", concern: "dryness", x: 45, y: 65 },
   ] satisfies { label: string; concern: Concern; x: number; y: number }[],
 
   copy: {
@@ -117,12 +123,13 @@ export const brand = {
   },
 
   footer:
-    "Demo site. All product images were generated with AI. Brand and products are fictional.",
+    "Demo site. Photos are stock images. Brand and products are fictional.",
 
   /** The hibiscus and turmeric photos are licensed on condition that their credits stay on the page. */
   credits: {
     title: "Photography",
     items: [
+      { text: "Hero video: Coverr", href: "https://coverr.co" },
       { text: "Portraits and products: Burst", href: "https://www.shopify.com/stock-photos" },
       { text: "Hibiscus: Christian Schuster, CC BY 3.0, cropped", href: "https://commons.wikimedia.org/wiki/File:Red_Flower_(29711131).jpeg" },
       { text: "Turmeric: formulatehealth, CC BY 2.0, cropped", href: "https://commons.wikimedia.org/wiki/File:Turmeric_Powder_on_a_Spoon_-_Black_Background.jpg" },

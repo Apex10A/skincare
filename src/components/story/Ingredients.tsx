@@ -33,6 +33,8 @@ function Panel({ item, index, scroll, product }: PanelProps) {
   const first = index === 0;
   const last = index === items.length - 1;
   const photoY = useTransform(scroll, [index - 0.45, index], [first ? "0%" : "101%", "0%"]);
+  // Each photo keeps easing back while it is on show, so nothing sits still.
+  const zoom = useTransform(scroll, [index - 0.45, index + 1], [1.22, 1]);
   const beats = [index - 0.25, index, index + 0.55, index + 0.75];
   const opacity = useTransform(scroll, beats, [first ? 1 : 0, 1, 1, last ? 1 : 0]);
   const y = useTransform(scroll, beats, [first ? 0 : 50, 0, 0, last ? 0 : -50]);
@@ -42,7 +44,9 @@ function Panel({ item, index, scroll, product }: PanelProps) {
       <div className="split-frame">
         <m.div className="split-photo" style={{ y: photoY }}>
           {/* Clipped until it slides in, so lazy loading would start too late. */}
-          <Image src={item.photo.src} alt={item.photo.alt} fill sizes="(min-width: 768px) 50vw, 100vw" loading="eager" fetchPriority="low" className="object-cover" />
+          <m.div className="split-zoom absolute inset-0" style={{ scale: zoom }}>
+            <Image src={item.photo.src} alt={item.photo.alt} fill sizes="(min-width: 768px) 50vw, 100vw" loading="eager" fetchPriority="low" className="object-cover" />
+          </m.div>
         </m.div>
       </div>
       <m.div className="split-text flex flex-col" style={{ opacity, y, visibility }}>
