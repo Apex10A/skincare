@@ -46,7 +46,7 @@ export function HeroVideo({ active }: { active: boolean }) {
           alt={m === "day" ? hero.alt : ""}
           width={hero.width}
           height={hero.height}
-          sizes="(min-width: 768px) 110svh, 85svh"
+          sizes="(min-width: 768px) 70svh, 40svh"
           preload={m === "day"}
           className={`hero-still hero-still-${m} absolute inset-0 h-full w-full`}
         />

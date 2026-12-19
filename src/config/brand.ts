@@ -70,9 +70,9 @@ export const brand = {
     hero: {
       day: { video: "/video/hero-day.mp4", still: "/video/hero-day.webp" },
       night: { video: "/video/hero-night.mp4", still: "/video/hero-night.webp" },
-      width: 1330,
-      height: 1012,
-      alt: "Woman with long curly hair smiling at the camera in warm sunlight",
+      width: 768,
+      height: 1100,
+      alt: "Woman with deep brown skin and sleek black hair smoothing cream over her cheeks",
     },
     routine: { src: "/photos/gold.webp", alt: "Woman in a marigold jacket against a marigold wall" },
     statement: ["/photos/day-cream-skin.webp", "/photos/turmeric.webp", "/photos/spf-skin.webp", "/photos/hibiscus.webp", "/photos/shea.webp", "/photos/serum.webp"],
@@ -80,10 +80,10 @@ export const brand = {
 
   /** Squares on the hero portrait. Each one starts the routine with that concern. x and y are % of the video frame. */
   markers: [
-    { label: "Glow", concern: "dullness", x: 40, y: 20 },
-    { label: "Even tone", concern: "dark spots", x: 53, y: 37 },
-    { label: "Clear", concern: "breakouts", x: 37, y: 41 },
-    { label: "Soft", concern: "dryness", x: 45, y: 65 },
+    { label: "Glow", concern: "dullness", x: 43, y: 22 },
+    { label: "Even tone", concern: "dark spots", x: 57, y: 49 },
+    { label: "Clear", concern: "breakouts", x: 29, y: 49 },
+    { label: "Soft", concern: "dryness", x: 43, y: 76 },
   ] satisfies { label: string; concern: Concern; x: number; y: number }[],
 
   copy: {
@@ -123,13 +123,12 @@ export const brand = {
   },
 
   footer:
-    "Demo site. Photos are stock images. Brand and products are fictional.",
+    "Demo site. Photos are stock images and the hero video was made with AI. Brand and products are fictional.",
 
   /** The hibiscus and turmeric photos are licensed on condition that their credits stay on the page. */
   credits: {
     title: "Photography",
     items: [
-      { text: "Hero video: Coverr", href: "https://coverr.co" },
       { text: "Portraits and products: Burst", href: "https://www.shopify.com/stock-photos" },
       { text: "Hibiscus: Christian Schuster, CC BY 3.0, cropped", href: "https://commons.wikimedia.org/wiki/File:Red_Flower_(29711131).jpeg" },
       { text: "Turmeric: formulatehealth, CC BY 2.0, cropped", href: "https://commons.wikimedia.org/wiki/File:Turmeric_Powder_on_a_Spoon_-_Black_Background.jpg" },

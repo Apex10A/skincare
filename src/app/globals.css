@@ -65,16 +65,16 @@
 }
 .portrait {
   position: absolute;
-  left: 53%;
-  top: 4rem;
-  height: 62svh;
-  aspect-ratio: 1330 / 1012;
+  left: 52%;
+  top: 3.5rem;
+  height: 57svh;
+  aspect-ratio: 768 / 1100;
   translate: -50% 0;
 }
 /* Scales towards the face, so scrolling reads as leaning in. */
 .portrait-zoom {
   height: 100%;
-  transform-origin: 47% 40%;
+  transform-origin: 50% 45%;
   will-change: transform;
 }
 .hero-still-night,
@@ -121,7 +121,8 @@
 @media (min-width: 768px) {
   .portrait {
     left: 57%;
-    height: 92svh;
+    top: 3rem;
+    height: calc(100svh - 3rem);
   }
   .marker {
     width: 5.4rem;
@@ -229,7 +230,7 @@
   animation: rise 0.9s var(--ease-out-soft) backwards;
 }
 .lean-in {
-  transform-origin: 47% 40%;
+  transform-origin: 50% 45%;
   animation: lean-in 1.5s var(--ease-out-soft) backwards;
 }
 
