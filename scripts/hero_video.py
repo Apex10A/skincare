@@ -37,6 +37,8 @@ def main() -> int:
     ap.add_argument("--night", default="#0D0B0A")
     ap.add_argument("--face", type=int, nargs=4, metavar=("X", "Y", "RX", "RY"), default=(385, 560, 205, 300),
                     help="oval over the eyes, nose and mouth, whose highlights are left alone")
+    ap.add_argument("--gap", type=int, nargs=3, metavar=("LEFT", "RIGHT", "TOP"), default=(170, 645, 640),
+                    help="where wall can show between hands and jaw: clear of the fingernails, below TOP")
     ap.add_argument("--only", choices=("day", "night"), help="render just one palette")
     ap.add_argument("--crf", type=int, default=20, help="lower is sharper and heavier")
     ap.add_argument("--ffmpeg", default="ffmpeg")
@@ -107,10 +109,11 @@ def lift(frame):
     return rgb * (1 - edge[..., None]) + carried * edge[..., None], alpha, beside
 
 
-def take_out_light(rgb, beside, face):
+def take_out_light(rgb, beside, face, gap):
     """For dark grounds: remove pale wall light from the outline, and from slivers of wall caught behind the hands.
 
     Skin is warm and hair is dark, so whatever is both grey and light there came from the wall.
+    Returns the colour, and what to keep of each pixel (0 where a speck of wall was found).
     """
     h, w = beside.shape
     y, x = np.arange(h)[:, None], np.arange(w)[None, :]
@@ -127,7 +130,17 @@ def take_out_light(rgb, beside, face):
     grey = np.clip((40 - (red - blue)) / 16, 0, 1)
     share = np.clip((blue - 0.45 * red - 6) / (196 - 0.45 * 204), 0, 1.3) * grey * where
     share = cv2.GaussianBlur(share.astype(np.float32), (0, 0), 0.8)
-    return np.clip(rgb - share[..., None] * np.array([204, 200, 196], np.float32), 0, 255)
+    clean = np.clip(rgb - share[..., None] * np.array([204, 200, 196], np.float32), 0, 255)
+
+    # Specks of wall too small to have lost a warm tint are almost colourless next to skin, so they go entirely.
+    # Fingernails can be as pale, so this only looks in the gap between the hands and the jaw,
+    # and is stricter at the height the nails reach.
+    left, right, top = gap
+    between = (y > top) & (((x > left) & (x < right)) | (y > top + 75))
+    tint = (red - blue) / np.maximum(red, 1)
+    speck = ((tint < np.where(y > top + 95, 0.27, 0.21)) & (rgb.min(axis=2) > 85) & (where > 0.5) & between).astype(np.uint8)
+    speck = cv2.GaussianBlur(cv2.dilate(speck, np.ones((5, 5), np.uint8)).astype(np.float32), (0, 0), 0.9)
+    return clean, 1 - speck
 
 
 def spread(rgb, known, near, far, scale=8):
@@ -172,8 +185,11 @@ def encode(name, colour, people, args):
     for rgb, alpha, beside in people:
         # A pale hairline shows on dark grounds, so the outline is drawn in by a couple of pixels there.
         tight = cv2.GaussianBlur(cv2.erode(alpha, np.ones((5, 5), np.uint8)), (0, 0), 0.9) if dark else alpha
-        a = (tight * fade)[..., None]
-        shots.append((take_out_light(rgb, beside, args.face) if dark else rgb) * a + ground * (1 - a))
+        keep = 1
+        if dark:
+            rgb, keep = take_out_light(rgb, beside, args.face, args.gap)
+        a = (tight * fade * keep)[..., None]
+        shots.append(rgb * a + ground * (1 - a))
     lead, loop = shots[: args.blend], shots[args.blend :]
     for i, early in enumerate(lead):
         t = (i + 1) / (args.blend + 1)

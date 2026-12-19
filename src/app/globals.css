@@ -91,6 +91,18 @@
   overflow: hidden;
   isolation: isolate;
 }
+/* The portrait grows past the bottom of the screen, so it melts into the page instead of ending in a line. */
+.hero-pin::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 14svh;
+  background: linear-gradient(to top, var(--c-ground) 6%, transparent);
+  pointer-events: none;
+}
+.hero-copy {
+  z-index: 1;
+}
 .portrait {
   position: absolute;
   left: 52%;
